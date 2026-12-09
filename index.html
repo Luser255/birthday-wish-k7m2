@@ -36,6 +36,6 @@ function unlock(e){if(e.target===music||manualPause)return;wake();autoMusic()}
 document.addEventListener('click',unlock,true);document.addEventListener('WeixinJSBridgeReady',autoMusic);autoMusic();
 music.onclick=()=>{if(!song.paused){manualPause=true;quiet=true;song.pause()}else{manualPause=false;quiet=false;wake();autoMusic()}};
 el('summon').onclick=()=>{wake();song.volume=.045;document.body.classList.add('night');show('ritual');tone(110,1.9,0,.21,40);[220,330,440,660,880].forEach((f,i)=>tone(f,.7,.35+i*.21,.08));setTimeout(()=>{show('wish')},matchMedia('(prefers-reduced-motion: reduce)').matches?400:2200)};
-el('seal').onclick=()=>{wake();document.body.classList.remove('night');show('ending');song.src='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview62/v4/bd/a5/7c/bda57cdb-2858-40e2-b5de-5e75e8dff829/mzaf_2522824221890611286.plus.aac.p.m4a';song.volume=.12;autoMusic()};
+el('seal').onclick=()=>{wake();document.body.classList.remove('night');show('ending');song.src='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/cc/80/cbcc801f-23d3-3109-df2d-44013db2871c/mzaf_13004921980493603830.plus.aac.p.m4a';song.volume=.12;song.ontimeupdate=()=>{if(song.currentTime>=23)song.currentTime=0};autoMusic()};
 el('again').onclick=()=>location.reload();next();
 </script></html>
