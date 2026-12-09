@@ -31,7 +31,7 @@ function show(id){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!
 const music=el('music'); let manualPause=false;
 function syncButton(){let playing=!song.paused;music.textContent=playing?'Ⅱ':'▶';music.setAttribute('aria-label',playing?'暂停音乐':'播放音乐');music.title=music.getAttribute('aria-label')}
 function autoMusic(){if(!manualPause&&song.paused)song.play().catch(syncButton)}
-song.volume=.09;song.onplaying=syncButton;song.onpause=syncButton;song.onerror=syncButton;
+song.ontimeupdate=()=>{if(song.currentTime<15.9&&song.readyState>=1)song.currentTime=16};song.volume=.09;song.onplaying=syncButton;song.onpause=syncButton;song.onerror=syncButton;
 function unlock(e){if(e.target===music||manualPause)return;wake();autoMusic()}
 document.addEventListener('click',unlock,true);document.addEventListener('WeixinJSBridgeReady',autoMusic);autoMusic();
 music.onclick=()=>{if(!song.paused){manualPause=true;quiet=true;song.pause()}else{manualPause=false;quiet=false;wake();autoMusic()}};
